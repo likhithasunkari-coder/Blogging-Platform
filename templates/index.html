@@ -1,0 +1,126 @@
+{% extends "base.html" %}
+{% block content %}
+<style>
+    .blog-card {
+    background: #c4a484;
+    padding: 15px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 0px 8px #ccc;
+}
+/* Comment toggle button */
+
+.comment-toggle {
+    margin-top: 10px;
+    cursor: pointer;
+    font-size: 14px;
+    color: #007bff;
+}
+
+.comment-toggle:hover {
+    text-decoration: underline;
+}
+
+/* Hidden comment section */
+
+.comment-section {
+    display: none;
+    margin-top: 10px;
+}
+
+/* Comment bubble */
+
+.comment-display {
+    background: #f1f1f1;
+    padding: 6px 10px;
+    border-radius: 10px;
+    margin-top: 5px;
+    font-size: 13px;
+}
+
+/* Comment form */
+
+.comment-form {
+    display: flex;
+    gap: 6px;
+    margin-top: 8px;
+}
+
+.comment-form input {
+    flex: 1;
+    padding: 5px;
+}
+
+.comment-form button {
+    padding: 2px 10px;
+}
+/* Comment Section Styling */
+
+.comment-form {
+    display: flex;
+    gap: 4px;
+    margin-top: 10px;
+}
+
+.comment-input {
+    flex: 1;
+    padding: 6px 10px;
+    font-size: 14px;
+    border-radius: 15px;
+    border: 1px solid #ccc;
+    outline: none;
+}
+
+.comment-input:focus {
+    border-color: #4CAF50;
+}
+
+.comment-btn {
+    padding: 6px 12px;
+    font-size: 13px;
+    border: none;
+    border-radius: 15px;
+    background-color: #4CAF50;
+    color: white;
+    cursor: pointer;
+}
+
+.comment-btn:hover {
+    background-color: #45a049;
+}
+</style>
+<h2>Recent Blog Posts</h2>
+
+{% for blog in blogs %}
+<div class="blog-card">
+
+    <h3>{{ blog.title }}</h3>
+    <p>{{ blog.content }}</p>
+    
+    <form action="/add_comment" method="POST" class="comment-form">
+    
+    <input type="hidden" name="blog_id" value="{{ blog.blog_id }}">
+    
+    <input type="text" name="comment" placeholder="Write a comment..." class="comment-input" required>
+    
+    <button type="submit" class="comment-btn">Post</button>
+
+</form>
+
+    <div onclick="toggleComments('{{ blog.blog_id }}')">
+        💬 Comments
+    </div>
+
+    <div id="comments-{{ blog.blog_id }}" class="comment-section">
+
+        {% for comment in blog.comments %}
+        <p>
+            <b>{{ comment.name }}</b>: {{ comment.comment_text }}
+        </p>
+        {% endfor %}
+
+    </div>
+
+</div>
+{% endfor %}
+{% endblock %}

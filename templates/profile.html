@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .profile-card{
+    background: rgb(168, 198, 216);
+    padding:20px;
+    width:300px;
+    border-radius:8px;
+    box-shadow:0px 0px 10px #ccc;
+}
+</style>
+<div class="container">
+
+<h2>User Profile</h2>
+
+<div class="profile-card">
+
+<p><strong>User Name:</strong> {{ user.name }}</p>
+
+<p><strong>Email:</strong> {{ user.email }}</p>
+
+<p><strong>User ID:</strong> {{ user.user_id }}</p>
+
+</div>
+
+</div>
+
+{% endblock %}
